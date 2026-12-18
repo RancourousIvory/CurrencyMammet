@@ -129,6 +129,8 @@ namespace CurrencyMammet.Classes
                 AetheryteTerritoryId = 132,  Lsc="Leatherworkers' Guild & Shaded Bower", Target = new (144,14,-105) }, // Scrip Exchange Gridania
             new() { MapId = 856, TerritoryId = 1186, Position = new Pos(09.1f, 13.2f), NpcId = 1003633,
                 Lsc="Nexus Arcade", Target = new (-161,1,-44) }, // Scrip Exchange Solution Nine
+            new() { MapId = 218, TerritoryId = 0418, Position = new Pos(10.6f, 11.8f), NpcId = 1033778,
+                Target = new (-33.7f, 5.5f, 28.0f) }, // Rowena's representative Foundation
             new() { MapId = 497, TerritoryId = 0819, Position = new Pos(10.4f, 07.8f), NpcId = 1045069,
                 Lsc="The Crystalline Mean", Target = new (-39,20,-170) }, // Scrip Exchange Quinnana
 

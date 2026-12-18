@@ -95,7 +95,9 @@ namespace CurrencyMammet.Data
                 { ListRange(1770625, 1770631), 1003633 }, // Scrip Exchange
                 { ListRange(1770706, 1770707), 1003633 }, // Scrip Exchange
                 { ListRange(1770781, 1770794), 1003633 }, // Scrip Exchange
-                { ListRange(1770868, 1770882), 1003633 }, // Scrip Exchange
+                { ListRange(1770868, 1770880), 1003633 }, // Scrip Exchange
+                { new List<uint> { 1770881 }, 1033778 }, // Rowena's representative in Foundation: Lv. 60-90 folklore, not sold at the Scrip Exchange
+                { new List<uint> { 1770882 }, 1003633 }, // Scrip Exchange
                 { ListRange(1770907, 1770907), 1003633 }, // Scrip Exchange
                 { ListRange(1770943, 1770944), 1003633 }, // Scrip Exchange
                 { ListRange(1771000, 1771001), 1003633 }, // Scrip Exchange

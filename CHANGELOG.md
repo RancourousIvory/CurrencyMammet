@@ -4,7 +4,7 @@
 First CurrencyMammet version, forked from Currency Spender 1.3.1 by Blackcatz1911.
 ### Added
 - Settings import from Currency Spender, done once on the first start and available in the General settings.
-- Folklore tomes are now listed as collectables for Purple Gatherers' Scrip.
+- Folklore tomes are now listed as collectables for Purple Gatherers' Scrip. The level 60 to 90 tomes point to Rowena's representative in Foundation, who sells them for scrip directly.
 - New colour theme.
 ### Changed
 - Commands are now /curmam and /currencymammet.
