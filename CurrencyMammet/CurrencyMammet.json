@@ -1,0 +1,13 @@
+{
+  "Author": "RancourousIvory",
+  "Name": "CurrencyMammet",
+  "Punchline": "Discover how to use all the in-game currencies.",
+  "Description": "Never wonder 'What should I do with this?' again. Access real-time prices from Universalis, identify missing collectibles tied to your currencies, and unlock new possibilities for utilizing your in-game resources effectively.\n\nCurrencyMammet is a fork of Currency Spender by Blackcatz1911 (AGPL-3.0).",
+  "RepoUrl": "https://github.com/RancourousIvory/CurrencyMammet",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "currency",
+    "poetics",
+    "tomestone"
+  ]
+}
