@@ -1,0 +1,29 @@
+[
+  {
+    "Author": "RancourousIvory",
+    "Name": "CurrencyMammet",
+    "InternalName": "CurrencyMammet",
+    "AssemblyVersion": "1.3.3.0",
+    "Description": "Never wonder 'What should I do with this?' again. Access real-time prices from Universalis, identify missing collectibles tied to your currencies, and unlock new possibilities for utilizing your in-game resources effectively.\n\nCurrencyMammet is a fork of Currency Spender by Blackcatz1911 (AGPL-3.0).",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/RancourousIvory/CurrencyMammet",
+    "Tags": [
+      "currency",
+      "poetics",
+      "tomestone"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Discover how to use all the in-game currencies.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/RancourousIvory/CurrencyMammet/releases/download/v1.3.3.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/RancourousIvory/CurrencyMammet/releases/download/v1.3.3.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/RancourousIvory/CurrencyMammet/releases/download/v1.3.3.0/latest.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797602746
+  }
+]
