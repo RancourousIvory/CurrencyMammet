@@ -210,5 +210,6 @@ public sealed unsafe class Plugin : IDalamudPlugin
         { CollectableType.Mahjong, "Mahjong Voices" },
         { CollectableType.MasterRecipes, "Master Recipes" },
         { CollectableType.FashionAccessory, "Fashion Accessories" },
+        { CollectableType.Folklore, "Folklore Tomes" },
     };
 }

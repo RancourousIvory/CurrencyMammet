@@ -1,5 +1,3 @@
-using Dalamud.Interface.Colors;
-using Dalamud.Interface;
 using ECommons.DalamudServices;
 
 namespace CurrencyMammet.Windows.Config;
@@ -14,16 +12,6 @@ internal class AboutTab
         });
         ImGui.Separator();
 
-        ImGuiEx.LineCentered("About1-1", delegate
-        {
-            ImGuiEx.TextWrapped("Developed with");
-        });
-        ImGuiEx.LineCentered("About1-2", delegate
-        {
-            ImGui.PushFont(UiBuilder.IconFont);
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, FontAwesomeIcon.Heart.ToIconString());
-            ImGui.PopFont();
-        });
         ImGuiEx.LineCentered("About1-3", delegate
         {
             ImGuiEx.TextWrapped("Maintained by RancourousIvory");
@@ -33,7 +21,7 @@ internal class AboutTab
             ImGuiEx.TextWrapped("Based on Currency Spender by Blackcatz1911/catz/Ayaya");
         });
         ImGui.Separator();
-        List<String> thanks = ["The Dalamud Team", "FFXIVClientStructs", "Yuki", "Limiana", "Taurenkey", "MidoriKami", "CriticalImpact", "Haselnussbomber", "electr0sheep"];
+        List<String> thanks = ["Blackcatz1911/catz/Ayaya"];
         ImGuiEx.LineCentered("About3", delegate
         {
             ImGui.TextWrapped("Special thanks to:");

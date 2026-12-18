@@ -48,7 +48,7 @@ Custom repositories aren't reviewed by the Dalamud team. Only add repositories y
 
 ## Releasing
 
-Push a version tag such as `v1.3.2.0`. The Release workflow builds the plugin with that version, attaches `latest.zip` to a GitHub release, and updates `repo.json` on `main`.
+Push a version tag such as `v1.3.3.0`. The Release workflow builds the plugin with that version, attaches `latest.zip` to a GitHub release, and updates `repo.json` on `main`.
 
 Versions continue from Currency Spender's and must stay above 1.3.1. A lower number would turn every currency and collectable type back on at each start.
 

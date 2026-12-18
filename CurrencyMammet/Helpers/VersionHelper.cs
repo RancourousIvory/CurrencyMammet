@@ -43,6 +43,7 @@ namespace CurrencyMammet.Helpers
         {
             ["1.1.2"] = [CollectableType.Container, CollectableType.Mahjong],
             ["1.2.6"] = [CollectableType.FashionAccessory],
+            ["1.3.3"] = [CollectableType.Folklore],
         };
 
         private static void MigrateCollectableTypes(string oldVersion)

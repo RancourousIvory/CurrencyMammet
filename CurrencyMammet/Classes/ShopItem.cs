@@ -31,7 +31,8 @@ public enum CollectableType
     Mahjong,
     Container,
     MasterRecipes,
-    FashionAccessory
+    FashionAccessory,
+    Folklore
 }
 public unsafe class ShopItem
 {

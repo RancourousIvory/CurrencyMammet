@@ -214,7 +214,8 @@ namespace CurrencyMammet.Helpers
             if(cat == 63)
             {
                 if(name.Contains("Barding") || item.ItemAction.Value.Action.RowId == 1322 || item.ItemAction.Value.Action.RowId == 29459 ||
-                    item.ItemAction.Value.Action.RowId == 2633 || item.ItemAction.Value.Action.RowId == 2136) //2633 Riding Map
+                    item.ItemAction.Value.Action.RowId == 2633 || item.ItemAction.Value.Action.RowId == 2136 ||
+                    item.ItemAction.Value.Action.RowId == (uint)ItemActionType.FolkloreTome) //2633 Riding Map
                 {
                     curType |= ItemType.Collectable;
                 }
@@ -267,6 +268,7 @@ namespace CurrencyMammet.Helpers
                 if (item.ItemAction.Value.Action.RowId == 29459) return CollectableType.FramersKit;
                 if (item.ItemAction.Value.Action.RowId == 2633) return CollectableType.RidingMap;
                 if (item.ItemAction.Value.Action.RowId == 2136) return CollectableType.MasterRecipes;
+                if (item.ItemAction.Value.Action.RowId == (uint)ItemActionType.FolkloreTome) return CollectableType.Folklore;
             }
             if (item.ItemAction.Value.Action.RowId == 20086) return CollectableType.FashionAccessory;
             if (cat == 81) return CollectableType.Minion;

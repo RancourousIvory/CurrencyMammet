@@ -23,7 +23,7 @@ This fork was created on 2026-12-17 from upstream version 1.3.1
   plugin repository, and upstream IDE settings folders.
 - Rewrote the README for the fork.
 
-2026-12-18, RancourousIvory (version 1.3.2):
+2026-12-18, RancourousIvory (version 1.3.3):
 
 - Applied the shared Mammet theme to the windows.
 - Removed the Ko-fi links and banner, and the original logo.
@@ -32,6 +32,8 @@ This fork was created on 2026-12-17 from upstream version 1.3.1
 - Rewrote the menu highlighting, and made NPC and menu highlights clear.
 - Fixed Universalis error handling, emote sorting, cleanup on unload and
   several smaller bugs. CHANGELOG.md has the list.
+- Added folklore tomes to the collectables.
+- Shortened the special thanks in the About tab to the original author.
 - Added a settings import from Currency Spender and a release workflow.
 
 All other code is the original work of Blackcatz1911 and contributors.
