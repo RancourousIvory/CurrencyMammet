@@ -20,6 +20,7 @@ public class Config
     public bool AddUpgradeItems = true;
 
     public bool ShowVentures = true;
+    public bool ShowBuyableCurrencies = true;
     public bool ShowCollectables = true;
     public HashSet<CollectableType> SelectedCollectableTypes { get; set; } = new HashSet<CollectableType>();
     public HashSet<uint> SelectedCurrencies { get; set; } = new HashSet<uint>();

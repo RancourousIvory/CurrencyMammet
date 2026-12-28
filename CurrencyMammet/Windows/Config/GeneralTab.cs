@@ -45,6 +45,9 @@ internal class GeneralTab
         ImGui.TextWrapped("Shows you if you can buy ventures with it.");
         ImGui.Checkbox("Show ventures", ref C.ShowVentures);
         ImGui.Separator();
+        ImGui.TextWrapped("Shows you if you can buy other currencies with it, such as clan mark logs and gemstone vouchers.");
+        ImGui.Checkbox("Show other currencies", ref C.ShowBuyableCurrencies);
+        ImGui.Separator();
         ImGui.TextWrapped("Shows you if you can buy collectables with it.");
         ImGui.Checkbox("Show collectables", ref C.ShowCollectables);
         if(C.ShowCollectables)

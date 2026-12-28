@@ -14,6 +14,7 @@ internal class SpendingWindow : ThemedWindow
     public static TrackedCurrency? Currency;
     internal static List<ShopItem>? CollectableItems;
     internal static List<ShopItem>? Ventures;
+    internal static List<ShopItem>? BuyableCurrencies;
     internal static List<ShopItem>? SellableItems;
     internal static List<ShopItem>? ItemsOfInterest;
     
@@ -154,7 +155,7 @@ internal class SpendingWindow : ThemedWindow
         {
             UiHelper.WarningText("Some items cannot be purchased yet due to shared FATE rankings... So they will not be displayed here.");
         }
-        if(CollectableItems?.Count == 0 && SellableItems?.Count == 0 && ItemsOfInterest?.Count == 0 && Ventures?.Count == 0)
+        if(CollectableItems?.Count == 0 && SellableItems?.Count == 0 && ItemsOfInterest?.Count == 0 && Ventures?.Count == 0 && BuyableCurrencies?.Count == 0)
             UiHelper.WarningText("Nothing can be displayed. Please check your settings. Especially the minimum sales.");
 
         if (!ItemHelper.AchievementsLoaded() && HasAchievementPrereqs() && PlayerHelper.IsAchievementWindowUnlocked())
@@ -170,6 +171,7 @@ internal class SpendingWindow : ThemedWindow
         DrawItemsOfInterest();
         DrawCollectables();
         DrawVentures();
+        DrawBuyableCurrencies();
         DrawSellables();
     }
 
@@ -292,6 +294,12 @@ internal class SpendingWindow : ThemedWindow
     {
         if (!C.ShowVentures) return;
         DrawFourColumnSection("Can buy ventures:", "##ventures", Ventures);
+    }
+
+    private void DrawBuyableCurrencies()
+    {
+        if (!C.ShowBuyableCurrencies) return;
+        DrawFourColumnSection("Can buy other currencies:", "##buyablecurrencies", BuyableCurrencies);
     }
 
     /// <summary>One line with what all listed collectables cost together and how much is still missing.</summary>
@@ -530,7 +538,7 @@ internal class SpendingWindow : ThemedWindow
     public void Reset()
     {
         Currency = null;
-        CollectableItems = Ventures = SellableItems = ItemsOfInterest = null;
+        CollectableItems = Ventures = BuyableCurrencies = SellableItems = ItemsOfInterest = null;
         VoucherSources = new();
         Need = default;
         IsOpen = false;
@@ -547,6 +555,7 @@ internal class SpendingWindow : ThemedWindow
         if(Currency == null) { return; }
         CollectableItems = ShopHelper.GetCollectableItems(Currency);
         Ventures = ShopHelper.GetVentures(Currency);
+        BuyableCurrencies = ShopHelper.GetBuyableCurrencies(Currency);
         SellableItems = ShopHelper.GetSellableItems(Currency);
         ItemsOfInterest = ShopHelper.GetItemsOfInterest(Currency);
         var currencyId = Currency.ItemId;

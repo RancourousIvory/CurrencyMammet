@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+### Added
+- The spending window lists other currencies you can buy: clan mark logs, bicolor gemstone vouchers, mount tokens and scrip tokens. You can turn it off in the General settings.
+
 ## 1.4.0
 ### Added
 - The main window shows how much more of each currency you need to buy one of each missing collectable. Hover over the number for the total. You can turn it off in the General settings.

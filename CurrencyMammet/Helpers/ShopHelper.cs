@@ -72,6 +72,13 @@ namespace CurrencyMammet.Helpers
             return MergeVendors(Generator.items
                 .Where(item => item.Currency == currency.ItemId && item.Type.HasFlag(ItemType.Venture) && IsAttainable(item)));
         }
+        /// <summary>Other tracked currencies sold for this one, such as clan mark logs, vouchers and tokens.</summary>
+        public static List<ShopItem> GetBuyableCurrencies(TrackedCurrency currency)
+        {
+            return MergeVendors(Generator.items
+                .Where(item => item.Currency == currency.ItemId && item.Type.HasFlag(ItemType.Currency)
+                               && !item.Disabled && !item.Shop.Disabled && IsAttainable(item)));
+        }
         public static List<ShopItem> GetItemsOfInterest(TrackedCurrency currency)
         {
             return MergeVendors(Generator.items
