@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+### Added
+- The main window shows how much more of each currency you need to buy one of each missing collectable. Hover over the number for the total. You can turn it off in the General settings.
+- The spending window shows the same total, and how much more you need for each collectable.
+### Fixed
+- Items sold by two or more vendors were listed once per vendor, for example in the Sacks of Nuts, Allied Seal, Centurio Seal and Bicolor Gemstone lists. Each item now has one row with all its vendors.
+- Items paid for with clan mark logs or gemstone vouchers showed the wrong price in the main currency.
+
 ## 1.3.3
 First CurrencyMammet version, forked from Currency Spender 1.3.1 by Blackcatz1911.
 ### Added

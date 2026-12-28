@@ -212,6 +212,7 @@ internal class ConfigWizardWindow : ThemedWindow
                 {
                     ImGui.TextWrapped("You can have a little info in the main window when you are still missing collectables from that currency.");
                     ImGui.Checkbox("Show missing collectables in the main window", ref C.ShowMissingCollectables);
+                    ImGui.Checkbox("Show how much more currency you need in the main window", ref C.ShowCurrencyNeeded);
                     ImGui.TextWrapped("If you don't want to see specific item you can deselect them here and they won't show up.");
                     var allTypes = Enum.GetValues(typeof(CollectableType)).Cast<CollectableType>().Where(t => t != CollectableType.None).ToArray();
                     DrawCollectableTypeSelection(allTypes);

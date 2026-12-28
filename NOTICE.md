@@ -36,4 +36,10 @@ This fork was created on 2026-12-17 from upstream version 1.3.1
 - Shortened the special thanks in the About tab to the original author.
 - Added a settings import from Currency Spender and a release workflow.
 
+2026-12-28, RancourousIvory (version 1.4.0):
+
+- Items sold by several vendors are listed once, with all their vendors.
+- Fixed the main-currency price of items paid for with logs or vouchers.
+- Added how much more of each currency is needed for the missing collectables.
+
 All other code is the original work of Blackcatz1911 and contributors.

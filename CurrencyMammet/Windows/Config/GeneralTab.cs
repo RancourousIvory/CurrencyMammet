@@ -51,6 +51,7 @@ internal class GeneralTab
         {
             ImGui.TextWrapped("You can have a little info in the main window when you are still missing collectables from that currency.");
             ImGui.Checkbox("Show missing collectables in the main window", ref C.ShowMissingCollectables);
+            ImGui.Checkbox("Show how much more currency you need in the main window", ref C.ShowCurrencyNeeded);
             ImGui.TextWrapped("If you don't want to see specific item you can deselect them here and they won't show up.");
             ImGui.TextWrapped("Select which items you see as collectables:");
             foreach (CollectableType type in Enum.GetValues(typeof(CollectableType)))

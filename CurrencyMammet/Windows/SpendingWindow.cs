@@ -17,7 +17,9 @@ internal class SpendingWindow : ThemedWindow
     internal static List<ShopItem>? SellableItems;
     internal static List<ShopItem>? ItemsOfInterest;
     
-    private static ILookup<uint, ShopItem> ItemsByCurrency = Enumerable.Empty<ShopItem>().ToLookup(i => i.Currency);
+    /// <summary>Voucher currency id → where to buy it with the current currency.</summary>
+    private static Dictionary<uint, List<ShopItem>> VoucherSources = new();
+    private static CurrencyNeed Need;
 
     private bool lastDebug;
     private bool lastGlued;
@@ -241,10 +243,12 @@ internal class SpendingWindow : ThemedWindow
         UiHelper.RightAlignWithIcon(item.Price.ToString(), currency.Icon.Handle, true);
 
         ImGui.TableNextColumn();
-        UiHelper.LeftAlign(item.Shop.Location?.Zone ?? "");
+        foreach (var vendor in item.AllVendors)
+            UiHelper.LeftAlign(vendor.Shop.Location?.Zone ?? "");
 
         ImGui.TableNextColumn();
-        UiHelper.BuildMapButtons(item);
+        foreach (var vendor in item.AllVendors)
+            UiHelper.BuildMapButtons(vendor);
     }
 
     private static void DrawFourColumnSection(string header, string tableId, List<ShopItem>? items)
@@ -290,6 +294,22 @@ internal class SpendingWindow : ThemedWindow
         DrawFourColumnSection("Can buy ventures:", "##ventures", Ventures);
     }
 
+    /// <summary>One line with what all listed collectables cost together and how much is still missing.</summary>
+    private static void DrawNeed(TrackedCurrency currency)
+    {
+        if (Need.Priced > 0)
+        {
+            var cost = StringHelper.FormatString(Need.Cost.ToString());
+            var missing = Need.Missing(currency.CurrentCount);
+            if (missing > 0)
+                ImGuiEx.Text(MammetTheme.Warn, $"You need {StringHelper.FormatString(missing.ToString())} more to buy one of each ({cost} in total).");
+            else
+                ImGuiEx.Text(MammetTheme.Good, $"You have enough to buy one of each ({cost} in total).");
+        }
+        if (Need.Unpriced > 0)
+            ImGui.TextUnformatted($"{Need.Unpriced} from the wheel not counted: those have no fixed cost.");
+    }
+
     private void DrawCollectables()
     {
         var currency = Currency;
@@ -298,12 +318,14 @@ internal class SpendingWindow : ThemedWindow
 
         ImGui.Separator();
         UiHelper.LeftAlign("Selected collectables not yet registered:");
-        if (!ImGui.BeginTable("##collectables", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Sortable))
+        DrawNeed(currency);
+        if (!ImGui.BeginTable("##collectables", 5, ImGuiTableFlags.Borders | ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.Sortable))
             return;
 
         ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableSetupColumn("Price", ImGuiTableColumnFlags.WidthFixed, 100);
         ImGui.TableSetupColumn("Zone");
+        ImGui.TableSetupColumn("Still needed", ImGuiTableColumnFlags.NoSort);
         ImGui.TableSetupColumn("Actions", ImGuiTableColumnFlags.NoSort);
         ImGui.TableHeadersRow();
 
@@ -319,7 +341,7 @@ internal class SpendingWindow : ThemedWindow
         {
             var childCur = P.GetCurrency(item.Currency) ?? currency;
             var childItems = item.Currency != currency.ItemId
-                ? ItemsByCurrency[item.Currency].ToList()
+                ? VoucherSources.GetValueOrDefault(item.Currency, [])
                 : null;
 
             ImGui.TableNextRow();
@@ -356,10 +378,11 @@ internal class SpendingWindow : ThemedWindow
 
             // --- Zone ---
             ImGui.TableSetColumnIndex(2);
-            UiHelper.LeftAlign(item.Shop.Location?.Zone ?? "Unknown");
+            foreach (var vendor in item.AllVendors)
+                UiHelper.LeftAlign(vendor.Shop.Location?.Zone ?? "Unknown");
             if (childItems != null)
             {
-                foreach (var source in childItems)
+                foreach (var source in childItems.SelectMany(source => source.AllVendors))
                 {
                     ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 3);
                     UiHelper.LeftAlign(source.Shop.Location?.Zone ?? "Unknown");
@@ -367,11 +390,24 @@ internal class SpendingWindow : ThemedWindow
             }
 
             // --- Actions ---
+            // --- Still needed ---
             ImGui.TableSetColumnIndex(3);
-            UiHelper.BuildMapButtons(item);
+            if (item.Gamba)
+            {
+                UiHelper.RightAlign("?");
+            }
+            else
+            {
+                var missing = CurrencyNeed.For(currency, [item]).Missing(currency.CurrentCount);
+                UiHelper.RightAlign(missing == 0 ? "-" : missing.ToString(), true);
+            }
+
+            ImGui.TableSetColumnIndex(4);
+            foreach (var vendor in item.AllVendors)
+                UiHelper.BuildMapButtons(vendor);
             if (childItems != null)
             {
-                foreach (var source in childItems)
+                foreach (var source in childItems.SelectMany(source => source.AllVendors))
                     UiHelper.BuildMapButtons(source);
             }
         }
@@ -478,7 +514,8 @@ internal class SpendingWindow : ThemedWindow
             }
 
             ImGui.TableNextColumn();
-            UiHelper.BuildMapButtons(item);
+            foreach (var vendor in item.AllVendors)
+                UiHelper.BuildMapButtons(vendor);
         }
         ImGui.EndTable();
     }
@@ -494,7 +531,8 @@ internal class SpendingWindow : ThemedWindow
     {
         Currency = null;
         CollectableItems = Ventures = SellableItems = ItemsOfInterest = null;
-        ItemsByCurrency = Enumerable.Empty<ShopItem>().ToLookup(i => i.Currency);
+        VoucherSources = new();
+        Need = default;
         IsOpen = false;
     }
 
@@ -511,7 +549,9 @@ internal class SpendingWindow : ThemedWindow
         Ventures = ShopHelper.GetVentures(Currency);
         SellableItems = ShopHelper.GetSellableItems(Currency);
         ItemsOfInterest = ShopHelper.GetItemsOfInterest(Currency);
-        ItemsByCurrency = Generator.items.ToLookup(i => i.Currency);
+        var currencyId = Currency.ItemId;
+        VoucherSources = (Currency.Children ?? []).ToDictionary(id => id, id => ShopHelper.GetVoucherSources(id, currencyId));
+        Need = CurrencyNeed.For(Currency, CollectableItems);
     }
 
     private static bool HasAchievementPrereqs()

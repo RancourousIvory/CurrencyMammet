@@ -48,6 +48,10 @@ public unsafe class ShopItem
     public uint ShopId { get; set; }
     public required Shop Shop { get; set; }
 
+    /// <summary>The same item for the same price from other vendors. Filled in when the item is listed.</summary>
+    [JsonIgnore] public List<ShopItem> OtherVendors { get; set; } = [];
+    [JsonIgnore] public IEnumerable<ShopItem> AllVendors => OtherVendors.Prepend(this);
+
     public bool Disabled = false;
     public uint? RequiredRank;
     public uint? RequiredReputation;

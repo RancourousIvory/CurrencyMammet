@@ -11,6 +11,7 @@ CurrencyMammet is a fork of [Currency Spender](https://github.com/Blackcatz1911/
 
 - Lists your currencies: Grand Company seals, MGP, Wolf Marks, tomestones, scrips, hunt and society currencies, bicolor gemstones, Cosmic Exploration credits and more.
 - For each one, shows the collectables you haven't unlocked yet, ventures, and what sells on the market board.
+- Shows how much more of each currency you need to buy one of each collectable you're missing.
 - Gets current prices and average daily sales from [Universalis](https://universalis.app).
 - **Flag** marks the vendor on your map. **TP** teleports you to the nearest aetheryte. With the optional Lifestream and vnavmesh plugins it can also use the aethernet and walk you to the vendor.
 

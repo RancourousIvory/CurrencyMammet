@@ -28,6 +28,7 @@ public class Config
     
     public bool ShowItemsOfInterest = true;
     public bool ShowMissingCollectables = true;
+    public bool ShowCurrencyNeeded = true;
     public bool ShowSellables = true;
     public int MinSales = 0;
     public bool ShowSocieties = true;
