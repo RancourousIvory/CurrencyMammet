@@ -43,4 +43,8 @@ This fork was created on 2026-12-17 from upstream version 1.3.1
 - Added how much more of each currency is needed for the missing collectables.
 - Added a list of other currencies that a currency can buy (version 1.4.1).
 
+2026-12-30, RancourousIvory (version 1.4.2):
+
+- Added an optional file with this week's limited tomestones.
+
 All other code is the original work of Blackcatz1911 and contributors.

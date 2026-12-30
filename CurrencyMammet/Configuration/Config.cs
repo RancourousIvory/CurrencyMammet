@@ -49,5 +49,7 @@ public class Config
     public bool GlueToMainWindow = false;
     public GlueSide GlueSide = GlueSide.Right;
 
+    public bool ExportProgress = false;
+
     public bool Debug = false;
 }

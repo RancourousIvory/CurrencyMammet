@@ -20,6 +20,10 @@ CurrencyMammet is a fork of [Currency Spender](https://github.com/Blackcatz1911/
 - `/curmam`: open or close the main window. `/currencymammet` does the same.
 - `/curmam config`: open the settings.
 
+## Progress file
+
+Tick **Save my weekly tomestones to a file** in **Settings** > **General** to have the plugin write `progress-<character id>.json` to its config folder whenever something changes, for a page or script on your PC that follows along. It holds the limited tomestones you have, how many you earned this week, the weekly limit and when the week ends. It's off by default and nothing is uploaded.
+
 ## Coming from Currency Spender
 
 The first time CurrencyMammet starts, it copies your Currency Spender settings if it finds them. You can copy them again from **Settings** > **General**. Currency Spender's own settings file is never changed.

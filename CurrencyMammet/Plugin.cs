@@ -84,6 +84,7 @@ public sealed unsafe class Plugin : IDalamudPlugin
             Currencies = TrackedCurrency.GenerateCurrencyList();
             Service.HighlightNpc = new();
             Service.HighlightMenu = new();
+            Service.ProgressExport = new();
             
             Service.ClientState.Login += OnLogin;
             Service.ClientState.Logout += OnLogout;
@@ -139,6 +140,7 @@ public sealed unsafe class Plugin : IDalamudPlugin
         }
         Service.HighlightNpc?.Dispose();
         Service.HighlightMenu?.Dispose();
+        Service.ProgressExport?.Dispose();
         ECommonsMain.Dispose();
         FontHelper.DisposeFonts();
         // nodeHooker?.Disable();

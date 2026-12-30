@@ -110,6 +110,10 @@ internal class GeneralTab
             ImGui.EndCombo();
         }
         ImGui.Separator();
+        ImGui.TextWrapped("For a page or script on this PC: saves the limited tomestones you hold, how many you earned this week and the weekly limit to this plugin's config folder. Nothing is uploaded.");
+        if (ImGui.Checkbox("Save my weekly tomestones to a file", ref C.ExportProgress))
+            ECommons.Configuration.EzConfig.Save();
+        ImGui.Separator();
         // ImGui.Checkbox("Open automatically with the Currency window", ref C.OpenAutomatically);
         // ImGui.Separator();
         ImGui.PushStyleColor(ImGuiCol.Text, MammetTheme.Bad);
