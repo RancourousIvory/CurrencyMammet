@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+### Added
+- Optional progress file for a page or script on your PC: the limited tomestones you hold, how many you earned this week, and the weekly limit. It's off by default. Turn it on in the General settings.
+
 ## 1.4.1
 ### Added
 - The spending window lists other currencies you can buy: clan mark logs, bicolor gemstone vouchers, mount tokens and scrip tokens. You can turn it off in the General settings.

@@ -24,4 +24,5 @@ public class Service
     
     internal static HighlightNpc HighlightNpc { get; set; } = null!;
     internal static HighlightMenu HighlightMenu { get; set; } = null!;
+    internal static ProgressExport ProgressExport { get; set; } = null!;
 }
